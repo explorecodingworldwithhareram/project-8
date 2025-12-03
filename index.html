@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShutterVista Photography</title>
+  <style>
+    /* --- Basic Reset & Typography --- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f5f5f5; color: #333; }
+    .container { width: 90%; max-width: 1000px; margin: 0 auto; padding: 20px 0; }
+
+    /* --- Header / Nav --- */
+    header { background: #2c3e50; color: white; padding: 15px 0; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    header h1 { font-size: 24px; }
+    header nav a { color: white; margin: 0 10px; text-decoration: none; }
+    header nav a:hover { text-decoration: underline; }
+
+    /* --- Hero / Banner --- */
+    .hero { background: url('https://placehold.co/1200x400/png?text=ShutterVista+Photography') center/cover no-repeat; color: white; text-align: center; padding: 80px 20px; }
+    .hero h2 { font-size: 36px; margin-bottom: 10px; }
+    .hero p { font-size: 18px; margin-bottom: 20px; }
+    .btn { background: #e67e22; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; }
+    .btn:hover { background: #cf6c17; }
+
+    /* --- Portfolio / Galleries --- */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 15px;
+    }
+    .gallery-grid img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .gallery-grid img:hover {
+      transform: scale(1.05);
+    }
+
+    /* --- Booking Form --- */
+    form { background: white; padding: 20px; border: 1px solid #ddd; border-radius: 4px; }
+    form label { display: block; margin: 10px 0 5px; }
+    form input, form select, form textarea { width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; }
+    form button { background: #27ae60; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; }
+    form button:hover { background: #1e874b; }
+
+    /* --- Testimonials / About / Sections --- */
+    section { padding: 40px 0; }
+    .testimonials { background: white; padding: 20px; border-radius: 4px; }
+    .testimonial { margin-bottom: 15px; }
+    .testimonial blockquote { font-style: italic; color: #555; border-left: 4px solid #e67e22; padding-left: 10px; }
+    .testimonial p { margin-top: 5px; font-weight: bold; }
+
+    /* --- Footer --- */
+    footer { background: #2c3e50; color: white; text-align: center; padding: 15px 0; margin-top: 40px; }
+
+    @media (max-width: 768px) {
+      header .container { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <h1>ShutterVista Photography</h1>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#services">Services</a>
+        <a href="#booking">Book a Session</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container">
+      <h2>Capture Your Moments with ShutterVista</h2>
+      <p>Professional photography for weddings, portraits, travel & more.</p>
+      <a href="#portfolio" class="btn">See Portfolio</a>
+    </div>
+  </section>
+
+  <section id="portfolio" class="container">
+    <h2>Portfolio — Our Work</h2>
+    <div class="gallery-grid">
+      <!-- Example images; replace with your photos -->
+      <img src="https://placehold.co/400x300/png?text=Portrait+1" alt="Portrait 1">
+      <img src="https://placehold.co/400x300/png?text=Portrait+2" alt="Portrait 2">
+      <img src="https://placehold.co/400x300/png?text=Wedding+1" alt="Wedding 1">
+      <img src="https://placehold.co/400x300/png?text=Travel+1" alt="Travel 1">
+      <img src="https://placehold.co/400x300/png?text=Event+1" alt="Event 1">
+      <img src="https://placehold.co/400x300/png?text=Nature+1" alt="Nature 1">
+    </div>
+  </section>
+
+  <section id="services" class="container">
+    <h2>Photography Services & Categories</h2>
+    <ul>
+      <li><strong>Portrait Photography</strong> — Personal portraits, family photos, headshots.</li>
+      <li><strong>Wedding & Events</strong> — Weddings, anniversary shoots, parties.</li>
+      <li><strong>Travel & Landscape</strong> — Travel photos, nature, landscapes, adventure shoots.</li>
+      <li><strong>Commercial / Product</strong> — Product photos, editorial, commercial shoots.</li>
+    </ul>
+  </section>
+
+  <section id="booking" class="container">
+    <h2>Book a Photography Session</h2>
+    <form id="booking-form">
+      <label>Name:<br><input type="text" name="name" required></label>
+      <label>Email:<br><input type="email" name="email" required></label>
+      <label>Phone:<br><input type="tel" name="phone" required></label>
+      <label>Service Type:<br>
+        <select name="service" required>
+          <option value="">Select a service</option>
+          <option value="Portrait">Portrait</option>
+          <option value="Wedding/Event">Wedding / Event</option>
+          <option value="Travel / Landscape">Travel / Landscape</option>
+          <option value="Commercial / Product">Commercial / Product</option>
+        </select>
+      </label>
+      <label>Preferred Date:<br><input type="date" name="date"></label>
+      <label>Additional Details / Message:<br><textarea name="message" rows="3"></textarea></label>
+      <button type="submit">Submit Request</button>
+    </form>
+    <div id="booking-message" style="margin-top:15px; display:none; color: green;"></div>
+  </section>
+
+  <section id="testimonials" class="container">
+    <h2>What Clients Say</h2>
+    <div class="testimonials">
+      <div class="testimonial">
+        <blockquote>“Amazing portraits — ShutterVista captured exactly what I was looking for.”</blockquote>
+        <p>- A. Singh</p>
+      </div>
+      <div class="testimonial">
+        <blockquote>“Our wedding photos turned out beautiful. Very professional and friendly.”</blockquote>
+        <p>- S. & R. Verma</p>
+      </div>
+      <div class="testimonial">
+        <blockquote>“Travel album photos are gorgeous — the colours, framing and mood are perfect.”</blockquote>
+        <p>- M. Sharma</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="container">
+    <h2>Contact</h2>
+    <p>Email: contact@shuttervista.com | Phone: +91 98765 43210</p>
+    <p>Address: 123 Photo Lane, Your City, Your State, Country</p>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 ShutterVista Photography. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Booking form submission (front-end only)
+    document.getElementById('booking-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('booking-message').textContent =
+        'Thank you! Your booking request has been submitted. I will contact you soon.';
+      document.getElementById('booking-message').style.display = 'block';
+      e.target.reset();
+    });
+  </script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShutterVista Photography</title>
+  <style>
+    /* --- Basic Reset & Typography --- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f5f5f5; color: #333; }
+    .container { width: 90%; max-width: 1000px; margin: 0 auto; padding: 20px 0; }
+
+    /* --- Header / Nav --- */
+    header { background: #2c3e50; color: white; padding: 15px 0; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    header h1 { font-size: 24px; }
+    header nav a { color: white; margin: 0 10px; text-decoration: none; }
+    header nav a:hover { text-decoration: underline; }
+
+    /* --- Hero / Banner --- */
+    .hero { background: url('https://placehold.co/1200x400/png?text=ShutterVista+Photography') center/cover no-repeat; color: white; text-align: center; padding: 80px 20px; }
+    .hero h2 { font-size: 36px; margin-bottom: 10px; }
+    .hero p { font-size: 18px; margin-bottom: 20px; }
+    .btn { background: #e67e22; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; }
+    .btn:hover { background: #cf6c17; }
+
+    /* --- Portfolio / Galleries --- */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 15px;
+    }
+    .gallery-grid img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .gallery-grid img:hover {
+      transform: scale(1.05);
+    }
+
+    /* --- Booking Form --- */
+    form { background: white; padding: 20px; border: 1px solid #ddd; border-radius: 4px; }
+    form label { display: block; margin: 10px 0 5px; }
+    form input, form select, form textarea { width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; }
+    form button { background: #27ae60; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; }
+    form button:hover { background: #1e874b; }
+
+    /* --- Testimonials / About / Sections --- */
+    section { padding: 40px 0; }
+    .testimonials { background: white; padding: 20px; border-radius: 4px; }
+    .testimonial { margin-bottom: 15px; }
+    .testimonial blockquote { font-style: italic; color: #555; border-left: 4px solid #e67e22; padding-left: 10px; }
+    .testimonial p { margin-top: 5px; font-weight: bold; }
+
+    /* --- Footer --- */
+    footer { background: #2c3e50; color: white; text-align: center; padding: 15px 0; margin-top: 40px; }
+
+    @media (max-width: 768px) {
+      header .container { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <h1>ShutterVista Photography</h1>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#services">Services</a>
+        <a href="#booking">Book a Session</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container">
+      <h2>Capture Your Moments with ShutterVista</h2>
+      <p>Professional photography for weddings, portraits, travel & more.</p>
+      <a href="#portfolio" class="btn">See Portfolio</a>
+    </div>
+  </section>
+
+  <section id="portfolio" class="container">
+    <h2>Portfolio — Our Work</h2>
+    <div class="gallery-grid">
+      <!-- Example images; replace with your photos -->
+      <img src="https://placehold.co/400x300/png?text=Portrait+1" alt="Portrait 1">
+      <img src="https://placehold.co/400x300/png?text=Portrait+2" alt="Portrait 2">
+      <img src="https://placehold.co/400x300/png?text=Wedding+1" alt="Wedding 1">
+      <img src="https://placehold.co/400x300/png?text=Travel+1" alt="Travel 1">
+      <img src="https://placehold.co/400x300/png?text=Event+1" alt="Event 1">
+      <img src="https://placehold.co/400x300/png?text=Nature+1" alt="Nature 1">
+    </div>
+  </section>
+
+  <section id="services" class="container">
+    <h2>Photography Services & Categories</h2>
+    <ul>
+      <li><strong>Portrait Photography</strong> — Personal portraits, family photos, headshots.</li>
+      <li><strong>Wedding & Events</strong> — Weddings, anniversary shoots, parties.</li>
+      <li><strong>Travel & Landscape</strong> — Travel photos, nature, landscapes, adventure shoots.</li>
+      <li><strong>Commercial / Product</strong> — Product photos, editorial, commercial shoots.</li>
+    </ul>
+  </section>
+
+  <section id="booking" class="container">
+    <h2>Book a Photography Session</h2>
+    <form id="booking-form">
+      <label>Name:<br><input type="text" name="name" required></label>
+      <label>Email:<br><input type="email" name="email" required></label>
+      <label>Phone:<br><input type="tel" name="phone" required></label>
+      <label>Service Type:<br>
+        <select name="service" required>
+          <option value="">Select a service</option>
+          <option value="Portrait">Portrait</option>
+          <option value="Wedding/Event">Wedding / Event</option>
+          <option value="Travel / Landscape">Travel / Landscape</option>
+          <option value="Commercial / Product">Commercial / Product</option>
+        </select>
+      </label>
+      <label>Preferred Date:<br><input type="date" name="date"></label>
+      <label>Additional Details / Message:<br><textarea name="message" rows="3"></textarea></label>
+      <button type="submit">Submit Request</button>
+    </form>
+    <div id="booking-message" style="margin-top:15px; display:none; color: green;"></div>
+  </section>
+
+  <section id="testimonials" class="container">
+    <h2>What Clients Say</h2>
+    <div class="testimonials">
+      <div class="testimonial">
+        <blockquote>“Amazing portraits — ShutterVista captured exactly what I was looking for.”</blockquote>
+        <p>- A. Singh</p>
+      </div>
+      <div class="testimonial">
+        <blockquote>“Our wedding photos turned out beautiful. Very professional and friendly.”</blockquote>
+        <p>- S. & R. Verma</p>
+      </div>
+      <div class="testimonial">
+        <blockquote>“Travel album photos are gorgeous — the colours, framing and mood are perfect.”</blockquote>
+        <p>- M. Sharma</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="container">
+    <h2>Contact</h2>
+    <p>Email: contact@shuttervista.com | Phone: +91 98765 43210</p>
+    <p>Address: 123 Photo Lane, Your City, Your State, Country</p>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 ShutterVista Photography. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Booking form submission (front-end only)
+    document.getElementById('booking-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('booking-message').textContent =
+        'Thank you! Your booking request has been submitted. I will contact you soon.';
+      document.getElementById('booking-message').style.display = 'block';
+      e.target.reset();
+    });
+  </script>
+
+</body>
+</html>
